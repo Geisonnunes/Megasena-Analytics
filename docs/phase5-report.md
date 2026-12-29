@@ -1,6 +1,6 @@
 # Fase 5 — Backtesting (relatório)
 
-Status: **implementada, testada e executada com os 3.099 concursos reais; aguardando aprovação.**
+Status: **implementada, testada, executada com os 3.099 concursos reais e aprovada pelo Geison em 29/12/2026.**
 
 > **Resultado:** nenhuma estratégia se distinguiu do acaso nos 2.999 concursos avaliados.
 
