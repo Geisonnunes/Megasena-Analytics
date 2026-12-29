@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const API = process.env.API_URL ?? "http://localhost:8000";
 
-/** Todo bolão criado pelos testes leva o prefixo "[e2e]" (limpeza: DELETE FROM pool_sessions WHERE name LIKE '[e2e]%'). */
+/** Todo bolão criado pelos testes leva o prefixo "[e2e]" (apagado ao final da suíte por cleanup.ts). */
 const named = async (page: import("@playwright/test").Page, name: string) => page.getByLabel("Nome do bolão").fill(`[e2e] ${name}`);
 
 test.describe("Gerador de bolões", () => {

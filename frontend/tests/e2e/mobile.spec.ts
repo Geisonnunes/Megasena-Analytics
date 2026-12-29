@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-for (const url of ["/", "/historico", "/estatisticas", "/estatisticas?aba=combinacoes", "/estatisticas?aba=soma", "/gerador"]) {
+for (const url of ["/", "/historico", "/estatisticas", "/estatisticas?aba=combinacoes", "/estatisticas?aba=soma", "/gerador", "/simulador"]) {
   test(`sem rolagem horizontal da página em tela estreita: ${url}`, async ({ page }) => {
     await page.goto(url);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();

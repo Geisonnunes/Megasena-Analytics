@@ -47,3 +47,13 @@ Os sorteios são independentes e uniformes; frequência, atraso e coocorrência 
 34. **Limite de 300 jogos também quando `n_games` é omitido:** a API rejeita (422) em vez de truncar em silêncio.
 35. **Seis faixas de dez** (01-10 ... 51-60). Um erro inicial (10 faixas) foi pego na inspeção visual do PDF e corrigido.
 36. **Identidade que explica resultados:** a soma das interseções entre todos os pares de jogos é igual a soma sobre as dezenas de C(uso, 2). Logo, interseção média baixa e uso uniforme são o mesmo objetivo; com 33 jogos todas as estratégias otimizadoras atingem o mínimo teórico de uso (CV 0,1389). As estratégias só se distinguem em interseção máxima e pares distintos (33 jogos) e também em uso (100 jogos).
+
+# Decisões técnicas — Fase 5
+37. **A unidade estatística é o concurso, não a seed.** O histórico é um só: 100 seeds sobre os mesmos sorteios não são 100 amostras independentes. A diferença é pareada por concurso e o erro-padrão soma a variação entre carteiras (dois fatores cruzados). Sem a segunda parcela, sorteios sintéticos viciados fizeram a estratégia aleatória "vencer" o acaso em 23 de 40 simulações; com ela, em 2 de 40.
+38. **Carteira fixa por seed** para as cinco estratégias do gerador: os jogos são gerados antes do primeiro concurso avaliado e valem para todo o período. Refazê-los a cada concurso custaria cerca de 1 s por carteira e por concurso e equivaleria a usar mais seeds, já que elas não leem o histórico.
+39. **Dois controles históricos** (`frequent`, `delayed`), opcionais e só no backtesting. Cumprem a decisão 24 e dão conteúdo à proteção contra vazamento. Não entram no gerador. A seção 8 da especificação, que define as estratégias de backtesting, não estava disponível nesta fase: conferir se pede outras.
+40. **Quem lê sorteios fica isolado** em `backtesting/history.py`. O ranking do concurso t usa só t-1 para trás; o sorteio das posições nem recebe os sorteios.
+41. **Uma família de testes por simulação** (estratégias × duas métricas de desempenho), com Bonferroni para a conclusão. A taxa de quadras só é testada com ao menos 30 quadras esperadas.
+42. **Sem retorno percentual.** Dividir prêmios nominais de 30 anos por um custo a preço de hoje daria um número sem sentido econômico. Senas são contadas, sem valor atribuído.
+43. **Execução em segundo plano no próprio processo** (como a sincronização), uma por vez, com progresso e sinal de vida. Sem sinal por 10 minutos, a simulação é marcada como falha e não bloqueia as próximas. Fila externa seria excesso para uma ferramenta local.
+44. **`DELETE` para simulações e bolões:** permite cancelar, e é o que faz os e2e não deixarem dados no banco. Sem autenticação, como o resto dos bolões (decisão 30).

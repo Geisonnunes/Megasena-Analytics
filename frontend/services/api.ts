@@ -1,4 +1,5 @@
 import type {
+  Backtest, BacktestReport, BacktestStrategyInfo,
   ContestPage, CoocResponse, DelayResponse, DistributionResponse, EvolutionResponse,
   FrequencyResponse, Pool, PoolGames, StrategyInfo, SummaryResponse, SyncHealth,
 } from "@/types/api";
@@ -92,6 +93,16 @@ export async function apiPost<T>(path: string, body?: unknown): Promise<T> {
   return (await res.json()) as T;
 }
 
+export async function apiDelete(path: string): Promise<void> {
+  let res: Response;
+  try {
+    res = await fetch(`${apiBase()}${path}`, { method: "DELETE", cache: "no-store", signal: AbortSignal.timeout(20_000) });
+  } catch {
+    throw new ApiError(`Não foi possível conectar à API em ${apiBase()}. Verifique se o backend está em execução.`);
+  }
+  if (!res.ok) throw new ApiError(`A API respondeu ${res.status} em ${path}.`, res.status);
+}
+
 export type Scope = {
   window?: number;
   end_contest?: number;
@@ -109,6 +120,11 @@ export const api = {
   triples: (q: Query) => apiGet<CoocResponse>("/api/v1/statistics/triples", q),
   pools: () => apiGet<Pool[]>("/api/v1/pools", { limit: 10 }),
   strategies: () => apiGet<StrategyInfo[]>("/api/v1/pools/strategies"),
+  backtests: () => apiGet<Backtest[]>("/api/v1/backtests", { limit: 10 }),
+  backtestStrategies: () => apiGet<BacktestStrategyInfo[]>("/api/v1/backtests/strategies"),
+  backtest: (id: number) => apiGet<BacktestReport>(`/api/v1/backtests/${id}`),
+  createBacktest: (body: unknown) => apiPost<Backtest>("/api/v1/backtests", body),
+  deleteBacktest: (id: number) => apiDelete(`/api/v1/backtests/${id}`),
   poolGames: (id: number) => apiGet<PoolGames>(`/api/v1/pools/${id}/games`),
   createPool: (body: unknown) => apiPost<Pool>("/api/v1/pools", body),
   generatePool: (id: number, seed?: number) => apiPost<PoolGames>(`/api/v1/pools/${id}/generate`, seed === undefined ? {} : { seed }),

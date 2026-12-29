@@ -6,7 +6,7 @@ cada sorteio é independente e todas as combinações têm a mesma probabilidade
 
 > Princípio do projeto: primeiro dados confiáveis, depois inteligência estatística.
 
-**Status:** Fases 1 (dados), 2 (estatística), 3 (dashboard) e 4 (gerador de bolões) concluídas. Backtesting aguarda aprovação.
+**Status:** Fases 1 (dados), 2 (estatística), 3 (dashboard) e 4 (gerador de bolões) concluídas. Fase 5 (backtesting) implementada, aguardando aprovação.
 Relatórios: [`docs/phase1-report.md`](docs/phase1-report.md), [`docs/phase2-report.md`](docs/phase2-report.md). Metodologia e limitações: [`docs/statistics-methodology.md`](docs/statistics-methodology.md). Decisões: [`docs/decisions.md`](docs/decisions.md).
 
 ## Requisitos
@@ -79,4 +79,19 @@ Página `/gerador`: orçamento, preço da aposta (hipotético: confirme na Caixa
 | GET | `/api/v1/pools/{id}/games` | jogos + relatório |
 | GET | `/api/v1/pools/{id}/export?format=csv\|pdf` | exportação |
 
-Método, estratégias, métricas e resultados medidos: `docs/optimizer-methodology.md`; benchmark reproduzível: `cd backend && python -m scripts.benchmark_optimizer`. Os testes e2e criam bolões com prefixo `[e2e]` no banco de desenvolvimento; limpe com `DELETE FROM pool_sessions WHERE name LIKE '[e2e]%'`. O Simulador (Fase 5) ainda não existe.
+Método, estratégias, métricas e resultados medidos: `docs/optimizer-methodology.md`; benchmark reproduzível: `cd backend && python -m scripts.benchmark_optimizer`. Os testes e2e criam registros com o prefixo `[e2e]` e os apagam sozinhos antes e depois da suíte (`frontend/tests/e2e/cleanup.ts`).
+
+### Simulador (Fase 5)
+Página `/simulador`: backtesting cronológico das cinco estratégias (e de dois controles que usam o histórico) contra carteiras aleatórias, nos mesmos concursos. Roda em segundo plano, uma simulação por vez (cerca de 1 minuto com os padrões). **Descreve o passado; não prevê sorteios.** Método e limites: `docs/backtesting-methodology.md`; relatório: `docs/phase5-report.md`.
+
+Quem já tem o banco das fases anteriores precisa aplicar a migration `0002` (só acrescenta colunas em `backtest_runs`): `backend/.venv/Scripts/alembic upgrade head` na raiz. O `docker compose up --build` já faz isso.
+
+| Método | Rota | Função |
+|---|---|---|
+| GET | `/api/v1/backtests/strategies` | estratégias e controles |
+| POST | `/api/v1/backtests` | inicia uma simulação (202; 409 se já houver outra) |
+| GET | `/api/v1/backtests` | lista as mais recentes |
+| GET | `/api/v1/backtests/{id}` | andamento e relatório |
+| GET | `/api/v1/backtests/{id}/export?format=csv\|pdf` | dados por seed ou relatório |
+| DELETE | `/api/v1/backtests/{id}` | apaga (ou cancela) |
+| DELETE | `/api/v1/pools/{id}` | apaga um bolão |
