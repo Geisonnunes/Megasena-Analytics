@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+node_modules/
+.next/
+.env
+.venv/
+node_modules/
+.next/
+__pycache__/
+*.db
+test-results/
+playwright-report/

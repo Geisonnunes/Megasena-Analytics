@@ -1,0 +1,211 @@
+{
+  "meta": {
+    "n_contests": 3099,
+    "first_contest": 1,
+    "last_contest": 3099,
+    "first_date": "1996-03-11",
+    "last_date": "2026-12-15"
+  },
+  "notes": [
+    "Os sorteios são independentes e uniformes: frequências, atrasos e coocorrências descrevem o passado e NÃO indicam probabilidade maior ou menor para o próximo sorteio.",
+    "Valores-p aqui medem compatibilidade com o acaso uniforme, não 'tendência' de dezenas. Com 60 dezenas, 1.770 pares e 34.220 trios, resultados isolados 'significativos' são esperados por acaso; use as colunas ajustadas (BH/Bonferroni).",
+    "Os qui-quadrados de dezenas, faixas e janelas usam correção de população finita (54/59) porque as 6 dezenas saem sem reposição; o p-valor Monte Carlo, quando presente, valida a aproximação. Repetições entre concursos consecutivos usam sobreposição de pares de sorteios (dependência fraca) e devem ser lidas como descritivas.",
+    "Janelas curtas têm pouco poder estatístico e esperado baixo por categoria; categorias com esperado < 5 são agrupadas no qui-quadrado."
+  ],
+  "ci_level": 0.95,
+  "uniformity_test": {
+    "chi2": 93.62450252769712,
+    "df": 59,
+    "p_value": 0.0027544978520255402,
+    "categories_after_pooling": 60,
+    "n_draws": 3099,
+    "monte_carlo": {
+      "sims": 2000,
+      "seed": 0,
+      "p_value": 0.0024987506246876563
+    }
+  },
+  "ci_excludes_expected_count": 6,
+  "ci_excludes_expected_expected_by_chance": 3.0,
+  "most_frequent": [
+    {
+      "number": 10,
+      "occurrences": 365,
+      "current_delay": 9
+    },
+    {
+      "number": 53,
+      "occurrences": 352,
+      "current_delay": 3
+    },
+    {
+      "number": 5,
+      "occurrences": 337,
+      "current_delay": 20
+    },
+    {
+      "number": 37,
+      "occurrences": 336,
+      "current_delay": 2
+    },
+    {
+      "number": 27,
+      "occurrences": 334,
+      "current_delay": 9
+    }
+  ],
+  "least_frequent": [
+    {
+      "number": 22,
+      "occurrences": 281,
+      "current_delay": 5
+    },
+    {
+      "number": 15,
+      "occurrences": 276,
+      "current_delay": 39
+    },
+    {
+      "number": 55,
+      "occurrences": 265,
+      "current_delay": 24
+    },
+    {
+      "number": 21,
+      "occurrences": 262,
+      "current_delay": 11
+    },
+    {
+      "number": 26,
+      "occurrences": 250,
+      "current_delay": 52
+    }
+  ],
+  "longest_delays": [
+    {
+      "number": 26,
+      "occurrences": 250,
+      "current_delay": 52
+    },
+    {
+      "number": 56,
+      "occurrences": 320,
+      "current_delay": 41
+    },
+    {
+      "number": 15,
+      "occurrences": 276,
+      "current_delay": 39
+    },
+    {
+      "number": 45,
+      "occurrences": 300,
+      "current_delay": 28
+    },
+    {
+      "number": 52,
+      "occurrences": 309,
+      "current_delay": 28
+    }
+  ],
+  "windows": {
+    "50": {
+      "n_contests": 50,
+      "uniformity_test": {
+        "chi2": 64.24444444444444,
+        "df": 59,
+        "p_value": 0.29799906417292066,
+        "categories_after_pooling": 60,
+        "n_draws": 50
+      },
+      "ci_excludes_expected_count": 2
+    },
+    "100": {
+      "n_contests": 100,
+      "uniformity_test": {
+        "chi2": 68.83333333333333,
+        "df": 59,
+        "p_value": 0.17880213368009032,
+        "categories_after_pooling": 60,
+        "n_draws": 100
+      },
+      "ci_excludes_expected_count": 3
+    },
+    "500": {
+      "n_contests": 500,
+      "uniformity_test": {
+        "chi2": 54.19259259259259,
+        "df": 59,
+        "p_value": 0.6529646025198924,
+        "categories_after_pooling": 60,
+        "n_draws": 500
+      },
+      "ci_excludes_expected_count": 4
+    }
+  },
+  "window_comparisons": {
+    "last_50_vs_previous": {
+      "n_recent": 50,
+      "n_prior": 3049,
+      "global_chi2": 59.30902873134679,
+      "global_df": 59,
+      "global_p_value": 0.4642257930349394,
+      "per_number_significant_after_bh": [],
+      "min_adjusted_p_value": 0.6983557595289182
+    },
+    "last_100_vs_previous": {
+      "n_recent": 100,
+      "n_prior": 2999,
+      "global_chi2": 63.222786577512146,
+      "global_df": 59,
+      "global_p_value": 0.32964354051351963,
+      "per_number_significant_after_bh": [],
+      "min_adjusted_p_value": 0.6058279673935814
+    },
+    "last_500_vs_previous": {
+      "n_recent": 500,
+      "n_prior": 2599,
+      "global_chi2": 39.97839444826449,
+      "global_df": 59,
+      "global_p_value": 0.9726947641662985,
+      "per_number_significant_after_bh": [],
+      "min_adjusted_p_value": 0.9617211369366533
+    }
+  },
+  "distribution_tests": {
+    "parity": {
+      "chi2": 8.267217372350293,
+      "df": 6,
+      "p_value": 0.21917268198890436,
+      "categories_after_pooling": 7
+    },
+    "ranges": {
+      "chi2": 5.3977388165836055,
+      "df": 5,
+      "p_value": 0.36928951628483925,
+      "categories_after_pooling": 6
+    },
+    "repetitions": {
+      "chi2": 7.168985018450667,
+      "df": 3,
+      "p_value": 0.06670230329524507,
+      "categories_after_pooling": 4
+    }
+  },
+  "pairs_multiple_testing": {
+    "n_tests": 1770,
+    "alpha": 0.05,
+    "significant_raw": 90,
+    "expected_false_positives_raw": 88.5,
+    "significant_bh": 0,
+    "significant_bonferroni": 0
+  },
+  "triples_multiple_testing": {
+    "n_tests": 34220,
+    "alpha": 0.05,
+    "significant_raw": 368,
+    "expected_false_positives_raw": 1711.0,
+    "significant_bh": 0,
+    "significant_bonferroni": 0
+  }
+}

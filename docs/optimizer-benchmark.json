@@ -1,0 +1,1572 @@
+{
+  "meta": {
+    "description": "Cinco estratégias comparadas com mesmo orçamento, preço, nº de jogos, seeds e métricas.",
+    "ci_level": 0.95,
+    "ci_method": "aproximação normal da média (±1,96 EP); diferenças por Welch (amostras independentes)",
+    "metric_direction": {
+      "max_overlap": "menor é melhor",
+      "mean_overlap": "menor é melhor",
+      "min_hamming": "maior é melhor",
+      "coverage_numbers": "maior é melhor",
+      "usage_cv": "menor é melhor",
+      "pairs_covered_ratio": "maior é melhor",
+      "trios_covered_ratio": "maior é melhor"
+    },
+    "caveat": "Estratégias otimizam métricas de organização do conjunto; nenhuma altera a chance de acerto nem o retorno esperado.",
+    "command": "cd backend && python -m scripts.benchmark_optimizer"
+  },
+  "scenarios": {
+    "padrao_33_jogos": {
+      "n_games": 33,
+      "budget": "200",
+      "ticket_price": "6.00",
+      "cost": "198.00",
+      "balance": "2.00",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99
+      ],
+      "strategies": {
+        "random": {
+          "max_overlap": {
+            "mean": 3.25,
+            "sd": 0.4578,
+            "ci95": [
+              3.1603,
+              3.3397
+            ],
+            "min": 3.0,
+            "max": 5.0
+          },
+          "mean_overlap": {
+            "mean": 0.6051,
+            "sd": 0.0292,
+            "ci95": [
+              0.5994,
+              0.6108
+            ],
+            "min": 0.553030303030303,
+            "max": 0.678030303030303
+          },
+          "min_hamming": {
+            "mean": 5.5,
+            "sd": 0.9156,
+            "ci95": [
+              5.3205,
+              5.6795
+            ],
+            "min": 2.0,
+            "max": 6.0
+          },
+          "coverage_numbers": {
+            "mean": 58.1,
+            "sd": 1.2513,
+            "ci95": [
+              57.8548,
+              58.3452
+            ],
+            "min": 54.0,
+            "max": 60.0
+          },
+          "usage_cv": {
+            "mean": 0.5282,
+            "sd": 0.0444,
+            "ci95": [
+              0.5195,
+              0.5369
+            ],
+            "min": 0.4436402273938939,
+            "max": 0.6315353144380036
+          },
+          "pairs_covered_ratio": {
+            "mean": 0.8737,
+            "sd": 0.0161,
+            "ci95": [
+              0.8705,
+              0.8768
+            ],
+            "min": 0.8303030303030303,
+            "max": 0.9050505050505051
+          },
+          "trios_covered_ratio": {
+            "mean": 0.9904,
+            "sd": 0.005,
+            "ci95": [
+              0.9894,
+              0.9914
+            ],
+            "min": 0.9727272727272728,
+            "max": 0.996969696969697
+          },
+          "runtime_s_mean": 0.001
+        },
+        "balanced": {
+          "max_overlap": {
+            "mean": 3.12,
+            "sd": 0.3266,
+            "ci95": [
+              3.056,
+              3.184
+            ],
+            "min": 3.0,
+            "max": 4.0
+          },
+          "mean_overlap": {
+            "mean": 0.5948,
+            "sd": 0.0344,
+            "ci95": [
+              0.5881,
+              0.6016
+            ],
+            "min": 0.5151515151515151,
+            "max": 0.6931818181818182
+          },
+          "min_hamming": {
+            "mean": 5.76,
+            "sd": 0.6532,
+            "ci95": [
+              5.632,
+              5.888
+            ],
+            "min": 4.0,
+            "max": 6.0
+          },
+          "coverage_numbers": {
+            "mean": 58.18,
+            "sd": 1.2663,
+            "ci95": [
+              57.9318,
+              58.4282
+            ],
+            "min": 55.0,
+            "max": 60.0
+          },
+          "usage_cv": {
+            "mean": 0.5113,
+            "sd": 0.0543,
+            "ci95": [
+              0.5007,
+              0.522
+            ],
+            "min": 0.36823689158703404,
+            "max": 0.6506336531389056
+          },
+          "pairs_covered_ratio": {
+            "mean": 0.8766,
+            "sd": 0.0152,
+            "ci95": [
+              0.8736,
+              0.8796
+            ],
+            "min": 0.8363636363636363,
+            "max": 0.9050505050505051
+          },
+          "trios_covered_ratio": {
+            "mean": 0.9912,
+            "sd": 0.004,
+            "ci95": [
+              0.9904,
+              0.992
+            ],
+            "min": 0.9787878787878788,
+            "max": 0.9984848484848485
+          },
+          "runtime_s_mean": 0.001
+        },
+        "diversified": {
+          "max_overlap": {
+            "mean": 1.0,
+            "sd": 0.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mean_overlap": {
+            "mean": 0.4432,
+            "sd": 0.0,
+            "ci95": [
+              0.4432,
+              0.4432
+            ],
+            "min": 0.4431818181818182,
+            "max": 0.4431818181818182
+          },
+          "min_hamming": {
+            "mean": 10.0,
+            "sd": 0.0,
+            "ci95": [
+              10.0,
+              10.0
+            ],
+            "min": 10.0,
+            "max": 10.0
+          },
+          "coverage_numbers": {
+            "mean": 60.0,
+            "sd": 0.0,
+            "ci95": [
+              60.0,
+              60.0
+            ],
+            "min": 60.0,
+            "max": 60.0
+          },
+          "usage_cv": {
+            "mean": 0.1389,
+            "sd": 0.0,
+            "ci95": [
+              0.1389,
+              0.1389
+            ],
+            "min": 0.13886593015017698,
+            "max": 0.13886593015017698
+          },
+          "pairs_covered_ratio": {
+            "mean": 1.0,
+            "sd": 0.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "min": 1.0,
+            "max": 1.0
+          },
+          "trios_covered_ratio": {
+            "mean": 1.0,
+            "sd": 0.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "min": 1.0,
+            "max": 1.0
+          },
+          "runtime_s_mean": 0.719
+        },
+        "coverage": {
+          "max_overlap": {
+            "mean": 1.35,
+            "sd": 0.4794,
+            "ci95": [
+              1.256,
+              1.444
+            ],
+            "min": 1.0,
+            "max": 2.0
+          },
+          "mean_overlap": {
+            "mean": 0.4432,
+            "sd": 0.0,
+            "ci95": [
+              0.4432,
+              0.4432
+            ],
+            "min": 0.4431818181818182,
+            "max": 0.4431818181818182
+          },
+          "min_hamming": {
+            "mean": 9.3,
+            "sd": 0.9587,
+            "ci95": [
+              9.1121,
+              9.4879
+            ],
+            "min": 8.0,
+            "max": 10.0
+          },
+          "coverage_numbers": {
+            "mean": 60.0,
+            "sd": 0.0,
+            "ci95": [
+              60.0,
+              60.0
+            ],
+            "min": 60.0,
+            "max": 60.0
+          },
+          "usage_cv": {
+            "mean": 0.1389,
+            "sd": 0.0,
+            "ci95": [
+              0.1389,
+              0.1389
+            ],
+            "min": 0.13886593015017698,
+            "max": 0.13886593015017698
+          },
+          "pairs_covered_ratio": {
+            "mean": 0.9982,
+            "sd": 0.0026,
+            "ci95": [
+              0.9977,
+              0.9987
+            ],
+            "min": 0.98989898989899,
+            "max": 1.0
+          },
+          "trios_covered_ratio": {
+            "mean": 1.0,
+            "sd": 0.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "min": 1.0,
+            "max": 1.0
+          },
+          "runtime_s_mean": 1.25
+        },
+        "hybrid": {
+          "max_overlap": {
+            "mean": 1.62,
+            "sd": 0.4878,
+            "ci95": [
+              1.5244,
+              1.7156
+            ],
+            "min": 1.0,
+            "max": 2.0
+          },
+          "mean_overlap": {
+            "mean": 0.4432,
+            "sd": 0.0,
+            "ci95": [
+              0.4432,
+              0.4432
+            ],
+            "min": 0.4431818181818182,
+            "max": 0.4431818181818182
+          },
+          "min_hamming": {
+            "mean": 8.76,
+            "sd": 0.9757,
+            "ci95": [
+              8.5688,
+              8.9512
+            ],
+            "min": 8.0,
+            "max": 10.0
+          },
+          "coverage_numbers": {
+            "mean": 60.0,
+            "sd": 0.0,
+            "ci95": [
+              60.0,
+              60.0
+            ],
+            "min": 60.0,
+            "max": 60.0
+          },
+          "usage_cv": {
+            "mean": 0.1389,
+            "sd": 0.0,
+            "ci95": [
+              0.1389,
+              0.1389
+            ],
+            "min": 0.13886593015017698,
+            "max": 0.13886593015017698
+          },
+          "pairs_covered_ratio": {
+            "mean": 0.9906,
+            "sd": 0.0082,
+            "ci95": [
+              0.989,
+              0.9922
+            ],
+            "min": 0.9737373737373738,
+            "max": 1.0
+          },
+          "trios_covered_ratio": {
+            "mean": 1.0,
+            "sd": 0.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "min": 1.0,
+            "max": 1.0
+          },
+          "runtime_s_mean": 0.827
+        }
+      },
+      "vs_random": {
+        "balanced": {
+          "max_overlap": {
+            "diff": -0.13,
+            "ci95": [
+              -0.2402,
+              -0.0198
+            ],
+            "cohen_d": -0.33,
+            "ci_excludes_zero": true
+          },
+          "mean_overlap": {
+            "diff": -0.0102,
+            "ci95": [
+              -0.0191,
+              -0.0014
+            ],
+            "cohen_d": -0.32,
+            "ci_excludes_zero": true
+          },
+          "min_hamming": {
+            "diff": 0.26,
+            "ci95": [
+              0.0396,
+              0.4804
+            ],
+            "cohen_d": 0.33,
+            "ci_excludes_zero": true
+          },
+          "coverage_numbers": {
+            "diff": 0.08,
+            "ci95": [
+              -0.2689,
+              0.4289
+            ],
+            "cohen_d": 0.06,
+            "ci_excludes_zero": false
+          },
+          "usage_cv": {
+            "diff": -0.0169,
+            "ci95": [
+              -0.0306,
+              -0.0031
+            ],
+            "cohen_d": -0.34,
+            "ci_excludes_zero": true
+          },
+          "pairs_covered_ratio": {
+            "diff": 0.0029,
+            "ci95": [
+              -0.0014,
+              0.0072
+            ],
+            "cohen_d": 0.19,
+            "ci_excludes_zero": false
+          },
+          "trios_covered_ratio": {
+            "diff": 0.0008,
+            "ci95": [
+              -0.0005,
+              0.002
+            ],
+            "cohen_d": 0.17,
+            "ci_excludes_zero": false
+          }
+        },
+        "diversified": {
+          "max_overlap": {
+            "diff": -2.25,
+            "ci95": [
+              -2.3397,
+              -2.1603
+            ],
+            "cohen_d": -6.95,
+            "ci_excludes_zero": true
+          },
+          "mean_overlap": {
+            "diff": -0.1619,
+            "ci95": [
+              -0.1676,
+              -0.1562
+            ],
+            "cohen_d": -7.84,
+            "ci_excludes_zero": true
+          },
+          "min_hamming": {
+            "diff": 4.5,
+            "ci95": [
+              4.3205,
+              4.6795
+            ],
+            "cohen_d": 6.95,
+            "ci_excludes_zero": true
+          },
+          "coverage_numbers": {
+            "diff": 1.9,
+            "ci95": [
+              1.6548,
+              2.1452
+            ],
+            "cohen_d": 2.15,
+            "ci_excludes_zero": true
+          },
+          "usage_cv": {
+            "diff": -0.3893,
+            "ci95": [
+              -0.398,
+              -0.3806
+            ],
+            "cohen_d": -12.4,
+            "ci_excludes_zero": true
+          },
+          "pairs_covered_ratio": {
+            "diff": 0.1263,
+            "ci95": [
+              0.1232,
+              0.1295
+            ],
+            "cohen_d": 11.13,
+            "ci_excludes_zero": true
+          },
+          "trios_covered_ratio": {
+            "diff": 0.0096,
+            "ci95": [
+              0.0086,
+              0.0106
+            ],
+            "cohen_d": 2.71,
+            "ci_excludes_zero": true
+          }
+        },
+        "coverage": {
+          "max_overlap": {
+            "diff": -1.9,
+            "ci95": [
+              -2.0299,
+              -1.7701
+            ],
+            "cohen_d": -4.05,
+            "ci_excludes_zero": true
+          },
+          "mean_overlap": {
+            "diff": -0.1619,
+            "ci95": [
+              -0.1676,
+              -0.1562
+            ],
+            "cohen_d": -7.84,
+            "ci_excludes_zero": true
+          },
+          "min_hamming": {
+            "diff": 3.8,
+            "ci95": [
+              3.5402,
+              4.0598
+            ],
+            "cohen_d": 4.05,
+            "ci_excludes_zero": true
+          },
+          "coverage_numbers": {
+            "diff": 1.9,
+            "ci95": [
+              1.6548,
+              2.1452
+            ],
+            "cohen_d": 2.15,
+            "ci_excludes_zero": true
+          },
+          "usage_cv": {
+            "diff": -0.3893,
+            "ci95": [
+              -0.398,
+              -0.3806
+            ],
+            "cohen_d": -12.4,
+            "ci_excludes_zero": true
+          },
+          "pairs_covered_ratio": {
+            "diff": 0.1245,
+            "ci95": [
+              0.1214,
+              0.1277
+            ],
+            "cohen_d": 10.83,
+            "ci_excludes_zero": true
+          },
+          "trios_covered_ratio": {
+            "diff": 0.0096,
+            "ci95": [
+              0.0086,
+              0.0106
+            ],
+            "cohen_d": 2.71,
+            "ci_excludes_zero": true
+          }
+        },
+        "hybrid": {
+          "max_overlap": {
+            "diff": -1.63,
+            "ci95": [
+              -1.7611,
+              -1.4989
+            ],
+            "cohen_d": -3.45,
+            "ci_excludes_zero": true
+          },
+          "mean_overlap": {
+            "diff": -0.1619,
+            "ci95": [
+              -0.1676,
+              -0.1562
+            ],
+            "cohen_d": -7.84,
+            "ci_excludes_zero": true
+          },
+          "min_hamming": {
+            "diff": 3.26,
+            "ci95": [
+              2.9977,
+              3.5223
+            ],
+            "cohen_d": 3.45,
+            "ci_excludes_zero": true
+          },
+          "coverage_numbers": {
+            "diff": 1.9,
+            "ci95": [
+              1.6548,
+              2.1452
+            ],
+            "cohen_d": 2.15,
+            "ci_excludes_zero": true
+          },
+          "usage_cv": {
+            "diff": -0.3893,
+            "ci95": [
+              -0.398,
+              -0.3806
+            ],
+            "cohen_d": -12.4,
+            "ci_excludes_zero": true
+          },
+          "pairs_covered_ratio": {
+            "diff": 0.1169,
+            "ci95": [
+              0.1134,
+              0.1205
+            ],
+            "cohen_d": 9.18,
+            "ci_excludes_zero": true
+          },
+          "trios_covered_ratio": {
+            "diff": 0.0096,
+            "ci95": [
+              0.0086,
+              0.0106
+            ],
+            "cohen_d": 2.71,
+            "ci_excludes_zero": true
+          }
+        }
+      },
+      "random_reference_check": {
+        "mean_overlap": {
+          "theory": 0.6,
+          "observed_mean": 0.6051,
+          "ci95": [
+            0.5994,
+            0.6108
+          ],
+          "theory_inside_ci": true
+        },
+        "coverage_numbers": {
+          "theory": 58.1458,
+          "observed_mean": 58.1,
+          "ci95": [
+            57.8548,
+            58.3452
+          ],
+          "theory_inside_ci": true
+        },
+        "pairs_covered_ratio": {
+          "theory": 0.8756,
+          "observed_mean": 0.8737,
+          "ci95": [
+            0.8705,
+            0.8768
+          ],
+          "theory_inside_ci": true
+        },
+        "trios_covered_ratio": {
+          "theory": 0.9907,
+          "observed_mean": 0.9904,
+          "ci95": [
+            0.9894,
+            0.9914
+          ],
+          "theory_inside_ci": true
+        }
+      },
+      "wall_time_s": 280.2
+    },
+    "grande_100_jogos": {
+      "n_games": 100,
+      "budget": "600",
+      "ticket_price": "6.00",
+      "cost": "600.00",
+      "balance": "0.00",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "strategies": {
+        "random": {
+          "max_overlap": {
+            "mean": 3.8333,
+            "sd": 0.5307,
+            "ci95": [
+              3.6434,
+              4.0232
+            ],
+            "min": 3.0,
+            "max": 5.0
+          },
+          "mean_overlap": {
+            "mean": 0.6009,
+            "sd": 0.0097,
+            "ci95": [
+              0.5974,
+              0.6044
+            ],
+            "min": 0.5816161616161616,
+            "max": 0.6246464646464647
+          },
+          "min_hamming": {
+            "mean": 4.3333,
+            "sd": 1.0613,
+            "ci95": [
+              3.9535,
+              4.7131
+            ],
+            "min": 2.0,
+            "max": 6.0
+          },
+          "coverage_numbers": {
+            "mean": 60.0,
+            "sd": 0.0,
+            "ci95": [
+              60.0,
+              60.0
+            ],
+            "min": 60.0,
+            "max": 60.0
+          },
+          "usage_cv": {
+            "mean": 0.3014,
+            "sd": 0.0262,
+            "ci95": [
+              0.292,
+              0.3107
+            ],
+            "min": 0.2442676128074835,
+            "max": 0.36147844564602555
+          },
+          "pairs_covered_ratio": {
+            "mean": 0.6754,
+            "sd": 0.0086,
+            "ci95": [
+              0.6723,
+              0.6785
+            ],
+            "min": 0.6593333333333333,
+            "max": 0.6966666666666667
+          },
+          "trios_covered_ratio": {
+            "mean": 0.9719,
+            "sd": 0.0049,
+            "ci95": [
+              0.9701,
+              0.9736
+            ],
+            "min": 0.9625,
+            "max": 0.981
+          },
+          "runtime_s_mean": 0.002
+        },
+        "balanced": {
+          "max_overlap": {
+            "mean": 3.9667,
+            "sd": 0.4138,
+            "ci95": [
+              3.8186,
+              4.1148
+            ],
+            "min": 3.0,
+            "max": 5.0
+          },
+          "mean_overlap": {
+            "mean": 0.6003,
+            "sd": 0.0116,
+            "ci95": [
+              0.5962,
+              0.6045
+            ],
+            "min": 0.5824242424242424,
+            "max": 0.6262626262626263
+          },
+          "min_hamming": {
+            "mean": 4.0667,
+            "sd": 0.8277,
+            "ci95": [
+              3.7705,
+              4.3628
+            ],
+            "min": 2.0,
+            "max": 6.0
+          },
+          "coverage_numbers": {
+            "mean": 60.0,
+            "sd": 0.0,
+            "ci95": [
+              60.0,
+              60.0
+            ],
+            "min": 60.0,
+            "max": 60.0
+          },
+          "usage_cv": {
+            "mean": 0.2993,
+            "sd": 0.0314,
+            "ci95": [
+              0.2881,
+              0.3105
+            ],
+            "min": 0.2469817807045694,
+            "max": 0.36514837167011077
+          },
+          "pairs_covered_ratio": {
+            "mean": 0.6741,
+            "sd": 0.0099,
+            "ci95": [
+              0.6706,
+              0.6777
+            ],
+            "min": 0.6533333333333333,
+            "max": 0.6926666666666667
+          },
+          "trios_covered_ratio": {
+            "mean": 0.9706,
+            "sd": 0.0037,
+            "ci95": [
+              0.9692,
+              0.9719
+            ],
+            "min": 0.962,
+            "max": 0.9785
+          },
+          "runtime_s_mean": 0.003
+        },
+        "diversified": {
+          "max_overlap": {
+            "mean": 2.0,
+            "sd": 0.0,
+            "ci95": [
+              2.0,
+              2.0
+            ],
+            "min": 2.0,
+            "max": 2.0
+          },
+          "mean_overlap": {
+            "mean": 0.5477,
+            "sd": 0.0004,
+            "ci95": [
+              0.5476,
+              0.5479
+            ],
+            "min": 0.5466666666666666,
+            "max": 0.5484848484848485
+          },
+          "min_hamming": {
+            "mean": 8.0,
+            "sd": 0.0,
+            "ci95": [
+              8.0,
+              8.0
+            ],
+            "min": 8.0,
+            "max": 8.0
+          },
+          "coverage_numbers": {
+            "mean": 60.0,
+            "sd": 0.0,
+            "ci95": [
+              60.0,
+              60.0
+            ],
+            "min": 60.0,
+            "max": 60.0
+          },
+          "usage_cv": {
+            "mean": 0.0611,
+            "sd": 0.0055,
+            "ci95": [
+              0.0592,
+              0.0631
+            ],
+            "min": 0.044721359549995794,
+            "max": 0.07071067811865475
+          },
+          "pairs_covered_ratio": {
+            "mean": 0.8868,
+            "sd": 0.0043,
+            "ci95": [
+              0.8853,
+              0.8884
+            ],
+            "min": 0.88,
+            "max": 0.8953333333333333
+          },
+          "trios_covered_ratio": {
+            "mean": 1.0,
+            "sd": 0.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "min": 1.0,
+            "max": 1.0
+          },
+          "runtime_s_mean": 2.417
+        },
+        "coverage": {
+          "max_overlap": {
+            "mean": 2.2333,
+            "sd": 0.4302,
+            "ci95": [
+              2.0794,
+              2.3873
+            ],
+            "min": 2.0,
+            "max": 3.0
+          },
+          "mean_overlap": {
+            "mean": 0.5456,
+            "sd": 0.0001,
+            "ci95": [
+              0.5456,
+              0.5457
+            ],
+            "min": 0.5454545454545454,
+            "max": 0.5458585858585858
+          },
+          "min_hamming": {
+            "mean": 7.5333,
+            "sd": 0.8604,
+            "ci95": [
+              7.2255,
+              7.8412
+            ],
+            "min": 6.0,
+            "max": 8.0
+          },
+          "coverage_numbers": {
+            "mean": 60.0,
+            "sd": 0.0,
+            "ci95": [
+              60.0,
+              60.0
+            ],
+            "min": 60.0,
+            "max": 60.0
+          },
+          "usage_cv": {
+            "mean": 0.0135,
+            "sd": 0.0093,
+            "ci95": [
+              0.0102,
+              0.0169
+            ],
+            "min": 0.0,
+            "max": 0.02581988897471611
+          },
+          "pairs_covered_ratio": {
+            "mean": 0.8554,
+            "sd": 0.0045,
+            "ci95": [
+              0.8537,
+              0.857
+            ],
+            "min": 0.848,
+            "max": 0.8653333333333333
+          },
+          "trios_covered_ratio": {
+            "mean": 0.9995,
+            "sd": 0.001,
+            "ci95": [
+              0.9992,
+              0.9999
+            ],
+            "min": 0.997,
+            "max": 1.0
+          },
+          "runtime_s_mean": 3.59
+        },
+        "hybrid": {
+          "max_overlap": {
+            "mean": 2.0,
+            "sd": 0.0,
+            "ci95": [
+              2.0,
+              2.0
+            ],
+            "min": 2.0,
+            "max": 2.0
+          },
+          "mean_overlap": {
+            "mean": 0.5456,
+            "sd": 0.0002,
+            "ci95": [
+              0.5455,
+              0.5457
+            ],
+            "min": 0.5454545454545454,
+            "max": 0.5458585858585858
+          },
+          "min_hamming": {
+            "mean": 8.0,
+            "sd": 0.0,
+            "ci95": [
+              8.0,
+              8.0
+            ],
+            "min": 8.0,
+            "max": 8.0
+          },
+          "coverage_numbers": {
+            "mean": 60.0,
+            "sd": 0.0,
+            "ci95": [
+              60.0,
+              60.0
+            ],
+            "min": 60.0,
+            "max": 60.0
+          },
+          "usage_cv": {
+            "mean": 0.011,
+            "sd": 0.0108,
+            "ci95": [
+              0.0071,
+              0.0149
+            ],
+            "min": 0.0,
+            "max": 0.02581988897471611
+          },
+          "pairs_covered_ratio": {
+            "mean": 0.7553,
+            "sd": 0.0073,
+            "ci95": [
+              0.7527,
+              0.7579
+            ],
+            "min": 0.736,
+            "max": 0.768
+          },
+          "trios_covered_ratio": {
+            "mean": 1.0,
+            "sd": 0.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "min": 1.0,
+            "max": 1.0
+          },
+          "runtime_s_mean": 2.599
+        }
+      },
+      "vs_random": {
+        "balanced": {
+          "max_overlap": {
+            "diff": 0.1333,
+            "ci95": [
+              -0.1075,
+              0.3741
+            ],
+            "cohen_d": 0.28,
+            "ci_excludes_zero": false
+          },
+          "mean_overlap": {
+            "diff": -0.0006,
+            "ci95": [
+              -0.006,
+              0.0049
+            ],
+            "cohen_d": -0.05,
+            "ci_excludes_zero": false
+          },
+          "min_hamming": {
+            "diff": -0.2667,
+            "ci95": [
+              -0.7483,
+              0.215
+            ],
+            "cohen_d": -0.28,
+            "ci_excludes_zero": false
+          },
+          "coverage_numbers": {
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "cohen_d": null,
+            "ci_excludes_zero": false
+          },
+          "usage_cv": {
+            "diff": -0.002,
+            "ci95": [
+              -0.0167,
+              0.0126
+            ],
+            "cohen_d": -0.07,
+            "ci_excludes_zero": false
+          },
+          "pairs_covered_ratio": {
+            "diff": -0.0013,
+            "ci95": [
+              -0.006,
+              0.0034
+            ],
+            "cohen_d": -0.14,
+            "ci_excludes_zero": false
+          },
+          "trios_covered_ratio": {
+            "diff": -0.0013,
+            "ci95": [
+              -0.0035,
+              0.0009
+            ],
+            "cohen_d": -0.3,
+            "ci_excludes_zero": false
+          }
+        },
+        "diversified": {
+          "max_overlap": {
+            "diff": -1.8333,
+            "ci95": [
+              -2.0232,
+              -1.6434
+            ],
+            "cohen_d": -4.89,
+            "ci_excludes_zero": true
+          },
+          "mean_overlap": {
+            "diff": -0.0532,
+            "ci95": [
+              -0.0566,
+              -0.0497
+            ],
+            "cohen_d": -7.74,
+            "ci_excludes_zero": true
+          },
+          "min_hamming": {
+            "diff": 3.6667,
+            "ci95": [
+              3.2869,
+              4.0465
+            ],
+            "cohen_d": 4.89,
+            "ci_excludes_zero": true
+          },
+          "coverage_numbers": {
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "cohen_d": null,
+            "ci_excludes_zero": false
+          },
+          "usage_cv": {
+            "diff": -0.2402,
+            "ci95": [
+              -0.2498,
+              -0.2306
+            ],
+            "cohen_d": -12.67,
+            "ci_excludes_zero": true
+          },
+          "pairs_covered_ratio": {
+            "diff": 0.2114,
+            "ci95": [
+              0.2079,
+              0.2149
+            ],
+            "cohen_d": 30.96,
+            "ci_excludes_zero": true
+          },
+          "trios_covered_ratio": {
+            "diff": 0.0281,
+            "ci95": [
+              0.0264,
+              0.0299
+            ],
+            "cohen_d": 8.17,
+            "ci_excludes_zero": true
+          }
+        },
+        "coverage": {
+          "max_overlap": {
+            "diff": -1.6,
+            "ci95": [
+              -1.8445,
+              -1.3555
+            ],
+            "cohen_d": -3.31,
+            "ci_excludes_zero": true
+          },
+          "mean_overlap": {
+            "diff": -0.0553,
+            "ci95": [
+              -0.0588,
+              -0.0518
+            ],
+            "cohen_d": -8.06,
+            "ci_excludes_zero": true
+          },
+          "min_hamming": {
+            "diff": 3.2,
+            "ci95": [
+              2.7111,
+              3.6889
+            ],
+            "cohen_d": 3.31,
+            "ci_excludes_zero": true
+          },
+          "coverage_numbers": {
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "cohen_d": null,
+            "ci_excludes_zero": false
+          },
+          "usage_cv": {
+            "diff": -0.2878,
+            "ci95": [
+              -0.2978,
+              -0.2779
+            ],
+            "cohen_d": -14.62,
+            "ci_excludes_zero": true
+          },
+          "pairs_covered_ratio": {
+            "diff": 0.1799,
+            "ci95": [
+              0.1764,
+              0.1834
+            ],
+            "cohen_d": 26.11,
+            "ci_excludes_zero": true
+          },
+          "trios_covered_ratio": {
+            "diff": 0.0276,
+            "ci95": [
+              0.0259,
+              0.0294
+            ],
+            "cohen_d": 7.88,
+            "ci_excludes_zero": true
+          }
+        },
+        "hybrid": {
+          "max_overlap": {
+            "diff": -1.8333,
+            "ci95": [
+              -2.0232,
+              -1.6434
+            ],
+            "cohen_d": -4.89,
+            "ci_excludes_zero": true
+          },
+          "mean_overlap": {
+            "diff": -0.0553,
+            "ci95": [
+              -0.0588,
+              -0.0518
+            ],
+            "cohen_d": -8.06,
+            "ci_excludes_zero": true
+          },
+          "min_hamming": {
+            "diff": 3.6667,
+            "ci95": [
+              3.2869,
+              4.0465
+            ],
+            "cohen_d": 4.89,
+            "ci_excludes_zero": true
+          },
+          "coverage_numbers": {
+            "diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "cohen_d": null,
+            "ci_excludes_zero": false
+          },
+          "usage_cv": {
+            "diff": -0.2904,
+            "ci95": [
+              -0.3005,
+              -0.2802
+            ],
+            "cohen_d": -14.47,
+            "ci_excludes_zero": true
+          },
+          "pairs_covered_ratio": {
+            "diff": 0.0799,
+            "ci95": [
+              0.0758,
+              0.0839
+            ],
+            "cohen_d": 9.98,
+            "ci_excludes_zero": true
+          },
+          "trios_covered_ratio": {
+            "diff": 0.0281,
+            "ci95": [
+              0.0264,
+              0.0299
+            ],
+            "cohen_d": 8.17,
+            "ci_excludes_zero": true
+          }
+        }
+      },
+      "random_reference_check": {
+        "mean_overlap": {
+          "theory": 0.6,
+          "observed_mean": 0.6009,
+          "ci95": [
+            0.5974,
+            0.6044
+          ],
+          "theory_inside_ci": true
+        },
+        "coverage_numbers": {
+          "theory": 59.9984,
+          "observed_mean": 60.0,
+          "ci95": [
+            60.0,
+            60.0
+          ],
+          "theory_inside_ci": false
+        },
+        "pairs_covered_ratio": {
+          "theory": 0.6762,
+          "observed_mean": 0.6754,
+          "ci95": [
+            0.6723,
+            0.6785
+          ],
+          "theory_inside_ci": true
+        },
+        "trios_covered_ratio": {
+          "theory": 0.9716,
+          "observed_mean": 0.9719,
+          "ci95": [
+            0.9701,
+            0.9736
+          ],
+          "theory_inside_ci": true
+        }
+      },
+      "wall_time_s": 258.6
+    }
+  },
+  "reproducibility": {
+    "padrao_33_jogos": {
+      "seeds_rechecked": 3,
+      "strategies": 5,
+      "identical": true
+    },
+    "grande_100_jogos": {
+      "seeds_rechecked": 3,
+      "strategies": 5,
+      "identical": true
+    },
+    "games_sha256_prefix": {
+      "padrao_33_jogos": {
+        "random": [
+          "cafaf9d88b440153",
+          "f2c2260f96b6073e",
+          "f64bd5371b486208"
+        ],
+        "balanced": [
+          "3929e7a95b21101f",
+          "16b6e768344aaa0a",
+          "0cb635e8f4a3310c"
+        ],
+        "diversified": [
+          "607629d1bc61c35b",
+          "9a9e0579a23c7403",
+          "39dab8284da5f7e6"
+        ],
+        "coverage": [
+          "bc1b03f508016958",
+          "b39b4cb42e081bc3",
+          "0e71f1114546d030"
+        ],
+        "hybrid": [
+          "007afab97268dc65",
+          "2b15b3adb107c1a6",
+          "caceee46de99b9f5"
+        ]
+      },
+      "grande_100_jogos": {
+        "random": [
+          "c8a2fe4c66906c69",
+          "35ec23bdbd09a37b",
+          "4e29cf38511efdba"
+        ],
+        "balanced": [
+          "36f564cee15983df",
+          "550dd941f4711596",
+          "d05ea43572a552f2"
+        ],
+        "diversified": [
+          "22844cc37f685776",
+          "8cc9718492618b7a",
+          "88ebad95597ae874"
+        ],
+        "coverage": [
+          "b37d9ea7a00238aa",
+          "51be3ba7e70c2de2",
+          "db4d260840885190"
+        ],
+        "hybrid": [
+          "626dbdc28927555c",
+          "e32cd693dde3677a",
+          "9862caf5422f3639"
+        ]
+      }
+    }
+  }
+}
