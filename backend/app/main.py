@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from app.api import contests, pools, statistics
+from app.api import backtests, contests, pools, statistics
 from app.core.config import get_settings
 from app.core.logging import configure_logging
 
@@ -14,6 +14,7 @@ app = FastAPI(
 app.include_router(contests.router)
 app.include_router(statistics.router)
 app.include_router(pools.router)
+app.include_router(backtests.router)
 
 
 @app.get("/health", tags=["meta"])

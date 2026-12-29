@@ -113,6 +113,15 @@ def generate(session: Session, pool: PoolSession, seed: int | None = None) -> Po
     return pool
 
 
+def delete_pool(session: Session, pool: PoolSession) -> None:
+    ids = select(PoolGame.id).where(PoolGame.pool_id == pool.id)
+    session.execute(delete(PoolGameNumber).where(PoolGameNumber.game_id.in_(ids)))
+    session.execute(delete(PoolGame).where(PoolGame.pool_id == pool.id))
+    session.execute(delete(PoolParticipant).where(PoolParticipant.pool_id == pool.id))
+    session.delete(pool)
+    session.commit()
+
+
 def stored_games(session: Session, pool_id: int) -> list[tuple[int, tuple[int, ...]]]:
     rows = session.execute(
         select(PoolGame.game_number, PoolGameNumber.number)

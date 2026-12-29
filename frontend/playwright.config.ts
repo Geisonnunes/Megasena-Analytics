@@ -5,6 +5,9 @@ const BROKEN = "http://localhost:3101";
 
 export default defineConfig({
   testDir: "./tests/e2e",
+  // Nenhum registro "[e2e]" fica no banco: limpa restos de execuções interrompidas e o que esta criar.
+  globalSetup: "./tests/e2e/cleanup.ts",
+  globalTeardown: "./tests/e2e/cleanup.ts",
   timeout: 45_000,
   expect: { timeout: 15_000 }, // a geração de jogos é CPU-bound no backend e fica mais lenta com testes em paralelo
   fullyParallel: true,

@@ -41,3 +41,9 @@ export function formatSigned(n: number, digits = 1): string {
   const s = formatDecimal(Math.abs(n), digits);
   return n < 0 ? `−${s}` : `+${s}`;
 }
+
+/** Como formatSigned, mas sem sinal quando o valor arredonda para zero ("−0,000" sugeriria uma diferença). */
+export function formatDiff(n: number, digits: number): string {
+  const s = formatDecimal(Math.abs(n), digits);
+  return /[1-9]/.test(s) ? formatSigned(n, digits) : s;
+}

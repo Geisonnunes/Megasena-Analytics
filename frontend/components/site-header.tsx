@@ -9,6 +9,7 @@ const LINKS = [
   { href: "/historico", label: "Histórico" },
   { href: "/estatisticas", label: "Estatísticas" },
   { href: "/gerador", label: "Gerador" },
+  { href: "/simulador", label: "Simulador" },
 ];
 
 export function SiteHeader() {
@@ -19,7 +20,7 @@ export function SiteHeader() {
         <Link href="/" className="font-serif text-xl font-medium tracking-tight">
           MegaSena <span className="text-gold">Analytics</span>
         </Link>
-        <nav aria-label="Principal" className="-mx-2 flex gap-1">
+        <nav aria-label="Principal" className="-mx-2 flex flex-wrap gap-1">
           {LINKS.map(({ href, label }) => {
             const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
             return (

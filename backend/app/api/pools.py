@@ -64,6 +64,11 @@ def games(pool_id: int, db: Session = Depends(get_db)):
     return pool_service.pool_games(db, _get(db, pool_id))
 
 
+@router.delete("/{pool_id}", status_code=204, summary="Apaga o bolão com seus jogos e participantes")
+def delete_pool(pool_id: int, db: Session = Depends(get_db)):
+    pool_service.delete_pool(db, _get(db, pool_id))
+
+
 @router.get("/{pool_id}/export", summary="Exporta os jogos em CSV ou PDF")
 def export(pool_id: int, format: Literal["csv", "pdf"] = Query("csv"), db: Session = Depends(get_db)):
     pool = _get(db, pool_id)

@@ -303,3 +303,93 @@ export interface PoolGames {
   report: PoolReport | null;
   notes: string[];
 }
+
+// ---- Backtesting (Fase 5) ----
+export type BacktestStrategyKey = StrategyKey | "frequent" | "delayed";
+
+export interface BacktestStrategyInfo {
+  key: BacktestStrategyKey;
+  label: string;
+  objective: string;
+  uses_history: boolean;
+}
+
+export interface Backtest {
+  id: number;
+  name: string;
+  status: "running" | "done" | "failed";
+  progress: number;
+  message: string | null;
+  parameters: {
+    strategies: BacktestStrategyKey[];
+    n_games: number;
+    ticket_price: string;
+    seeds: number;
+    reference_sims: number;
+    base_seed: number;
+    start_contest: number;
+    end_contest: number;
+  };
+  created_at: string;
+}
+
+export interface Comparison {
+  strategy: number;
+  reference: number;
+  diff: number;
+  ci_low: number;
+  ci_high: number;
+  p_value: number | null;
+  p_adjusted_bh?: number;
+  p_adjusted_bonferroni?: number;
+  /** Menor diferença detectável com poder de 80%. */
+  mde: number;
+}
+
+export interface Spread {
+  mean: number;
+  sd: number;
+  min: number;
+  max: number;
+}
+
+export interface EvolutionPoint {
+  contest: number;
+  n_contests: number;
+  diff: number;
+  band: number;
+}
+
+export interface BacktestStrategyResult {
+  key: BacktestStrategyKey;
+  label: string;
+  uses_history: boolean;
+  deviation_detected: boolean;
+  comparisons: { mean_hits: Comparison; quadra_rate: Comparison; best_hit: Comparison };
+  across_seeds: Record<
+    "mean_hits" | "quadra_rate" | "best_hit" | "sd_total_hits" | "quadras" | "quinas" | "senas" | "contests_with_prize" | "prize_cents" | "unpriced_hits",
+    Spread
+  >;
+  hit_distribution: { hits: number; games: number; share: number; expected_share: number }[];
+  evolution: EvolutionPoint[];
+}
+
+export interface BacktestResult {
+  data: { n_contests: number; first_contest: number; last_contest: number; first_date: string; last_date: string; sha256: string };
+  theory: { mean_hits: number; quadra_rate: number };
+  reference: {
+    sims: number;
+    across_sims: Record<"mean_hits" | "quadra_rate" | "best_hit" | "sd_total_hits" | "prize_cents", Spread>;
+  };
+  strategies: BacktestStrategyResult[];
+  n_tests: number;
+  quadra_testable: boolean;
+  games_sha256: string;
+  costs: { per_contest: string; total: string };
+}
+
+export interface BacktestReport extends Backtest {
+  result: BacktestResult | null;
+  conclusion: string | null;
+  notes: string[];
+}

@@ -20,3 +20,10 @@ test("gerador: sem a API não há estratégias nem bolões; a falha é explícit
   await expect(page.getByRole("alert").filter({ hasText: "Não foi possível listar os bolões" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Gerar jogos" })).toHaveCount(0);
 });
+
+test("simulador: sem a API a falha é explícita e não há formulário de enfeite", async ({ page }) => {
+  await page.goto("/simulador");
+  await expect(page.getByRole("alert").filter({ hasText: "Não foi possível carregar as estratégias" })).toBeVisible();
+  await expect(page.getByRole("alert").filter({ hasText: "Não foi possível listar as simulações" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Simular" })).toHaveCount(0);
+});
