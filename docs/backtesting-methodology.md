@@ -30,8 +30,11 @@ Provas em `tests/test_backtesting_engine.py`: comparação com força bruta que 
 
 O segundo caso importa porque o histórico real rejeita a uniformidade perfeita (p ≈ 0,003, Fase 2). Com sorteios viciados o controle "mais frequentes" é detectado, então o teste não é cego.
 
+## Resultado com o histórico real
+Nos 2.999 concursos de 101 a 3099, com os valores padrão, nenhuma das cinco estratégias se distinguiu do acaso. A maior diferença foi de +0,0007 acerto por jogo (IC de 95%: −0,0007 a +0,0021), e a simulação detectaria, com poder de 80%, diferenças a partir de 0,0005 a 0,0020 conforme a estratégia. Tabelas completas em `phase5-report.md`.
+
 ## O que a organização dos jogos muda
-Diversificada, Cobertura e Híbrida tornam o total de acertos mais regular entre concursos e elevam um pouco o acerto do melhor jogo. É efeito de sobreposição menor, previsto pela matemática. Não altera a média, a taxa esperada de prêmios por jogo nem o retorno esperado, e por isso aparece fora dos testes de desempenho.
+Diversificada, Cobertura e Híbrida tornam o total de acertos mais regular entre concursos e elevam um pouco o acerto do melhor jogo. É efeito de sobreposição menor, previsto pela matemática. Não altera a média, a taxa esperada de prêmios por jogo nem o retorno esperado, e por isso aparece fora dos testes de desempenho. No histórico real esse efeito foi de +0,045 a +0,048 acerto no melhor jogo, com p minúsculo. O p baixo confirma o efeito da sobreposição, não que a estratégia acerte mais.
 
 ## Reprodutibilidade
 Mesma seed base, mesmos parâmetros e mesmos concursos dão o mesmo resultado. Cada estratégia tem sua sequência de seeds, independente das demais escolhidas. O relatório grava o SHA-256 dos dados e dos jogos. Trocar a versão do NumPy pode mudar os jogos.
