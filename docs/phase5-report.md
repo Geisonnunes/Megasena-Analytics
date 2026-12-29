@@ -2,7 +2,7 @@
 
 Status: **implementada e testada; aguardando aprovação e a execução com os 3.099 concursos reais.**
 
-> **O que falta:** esta fase foi desenvolvida em um ambiente sem os dados reais (eles estão no banco local do Geison e a Caixa estava bloqueada na rede). Todos os números abaixo vêm de testes ou de **sorteios sintéticos**. Nenhum resultado histórico real é afirmado aqui. Para obtê-lo: aplicar a migration, abrir `/simulador` e simular com os valores padrão.
+> **O que falta:** esta fase foi desenvolvida em um ambiente sem os dados reais (eles estão no banco local do Geison e a API da Caixa recusa acessos desta nuvem com HTTP 403). Todos os números abaixo vêm de testes ou de **sorteios sintéticos**. Nenhum resultado histórico real é afirmado aqui. Para obtê-lo: aplicar a migration, abrir `/simulador` e simular com os valores padrão.
 
 ## Entregue
 - **Motor** (`backend/app/backtesting/`): cinco estratégias do gerador, dois controles históricos, referência aleatória, comparação pareada por concurso, correção de múltiplas comparações e menor diferença detectável.
