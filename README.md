@@ -1,97 +1,104 @@
 # MegaSena Analytics
 
-Plataforma de **análise estatística descritiva** dos resultados oficiais da Mega-Sena.
-O sistema **não faz previsões** e não afirma que frequências históricas aumentam a chance de uma dezena sair:
-cada sorteio é independente e todas as combinações têm a mesma probabilidade.
+Aplicação web, para uso local, que importa os resultados oficiais da Mega-Sena, mostra estatísticas do histórico, monta conjuntos de apostas dentro de um orçamento e testa essas montagens contra o acaso.
 
-> Princípio do projeto: primeiro dados confiáveis, depois inteligência estatística.
+> [!WARNING]
+> **Este projeto não prevê resultados, e nenhuma estratégia aumenta a chance de ganhar.**
+> Os sorteios são independentes e toda combinação de 6 dezenas tem a mesma chance: 1 em 50.063.860.
+> No backtesting com 2.999 concursos reais, nenhuma das cinco estratégias se distinguiu do acaso, e em todas elas os prêmios ficaram, em média, muito abaixo do valor gasto ([resultado completo](docs/phase5-report.md)).
 
-**Status:** Fases 1 (dados), 2 (estatística), 3 (dashboard) e 4 (gerador de bolões) concluídas. Fase 5 (backtesting) implementada, aguardando aprovação.
-Relatórios: [`docs/phase1-report.md`](docs/phase1-report.md), [`docs/phase2-report.md`](docs/phase2-report.md). Metodologia e limitações: [`docs/statistics-methodology.md`](docs/statistics-methodology.md). Decisões: [`docs/decisions.md`](docs/decisions.md).
+## Telas
 
-## Requisitos
-- Docker + Docker Compose (PostgreSQL 16)
-- Python 3.11+ (para rodar backend/testes fora do Docker)
+| Rota | O que mostra |
+|---|---|
+| `/` | Panorama: último concurso, situação da importação e principais indicadores |
+| `/historico` | Concursos importados, com filtros por número, dezena, período e acúmulo |
+| `/estatisticas` | Frequência, atrasos, pares e ímpares, faixas, soma, repetições, pares e trios |
+| `/gerador` | Monta jogos por orçamento, com cinco estratégias que só mudam a organização dos jogos. Exporta CSV e PDF |
+| `/simulador` | Compara as estratégias com carteiras aleatórias nos concursos passados. Exporta CSV e PDF |
 
-## Instalação
-```bash
-cp .env.example .env            # defina POSTGRES_PASSWORD e DATABASE_URL coerentes; gere ADMIN_API_KEY
-docker compose up -d db         # PostgreSQL (ajuste POSTGRES_PORT se 5432 estiver ocupada)
+Capturas em [`docs/screens/`](docs/screens/). O preço da aposta (padrão R$ 6) é configurável e não é consultado na Caixa: confirme o valor antes de usar. O gerador produz um conjunto informal de apostas, não um Bolão CAIXA oficial.
 
-cd backend
-python -m venv .venv
-.venv/Scripts/pip install -r requirements-dev.txt     # Linux/macOS: .venv/bin/pip
-cd .. && backend/.venv/Scripts/alembic upgrade head   # cria as tabelas (rodar na raiz do repo)
-```
+## Como rodar
 
-## Execução
-```bash
-cd backend
-.venv/Scripts/python -m app.cli sync     # importa só os concursos ausentes (idempotente)
-.venv/Scripts/python -m app.cli audit    # auditoria de integridade do banco (JSON; exit 1 se falhar)
-.venv/Scripts/python -m app.cli issues   # inconsistências em aberto
-.venv/Scripts/python -m app.cli stats    # recalcula e persiste as estatísticas (histórico completo)
-.venv/Scripts/uvicorn app.main:app       # API em http://localhost:8000/docs (OpenAPI)
-```
-Tudo em containers: `docker compose up --build` (aplica migrations e sobe a API na porta 8000).
+Você precisa de Docker com Docker Compose. Na raiz do repositório:
 
-## API (Fase 1)
-| Método | Rota | Descrição |
-|---|---|---|
-| GET | `/api/v1/contests?limit&offset&number` | Lista paginada (mais recentes primeiro); `number` filtra por dezena |
-| GET | `/api/v1/contests/latest` | Último concurso importado |
-| GET | `/api/v1/contests/{n}` | Concurso específico |
-| GET | `/api/v1/contests/sync/status` | Última sincronização |
-| POST | `/api/v1/contests/sync` | Dispara sincronização (202, background). Exige header `X-API-Key` = `ADMIN_API_KEY`; sem a variável, responde 503 |
+1. Crie o `.env` a partir do exemplo (`copy .env.example .env` no Prompt de Comando do Windows) e troque a senha em `POSTGRES_PASSWORD` e em `DATABASE_URL`.
 
-## API de estatísticas (Fase 2, somente leitura)
-Todos aceitam `window` (últimos N concursos) e `end_contest` (recorte "como visto no concurso X").
-`GET /api/v1/statistics/frequency` (IC de Wilson, atraso, teste de uniformidade) · `/delays` · `/distribution` (par/ímpar, faixas, soma, repetições) ·
-`/pairs` e `/triples` (`limit`, `sort`, `number`, ou `a,b[,c]` para a distribuição por ano; p-valores ajustados BH/Bonferroni) ·
-`/summary` (`windows`, `mc_sims`). Interpretação e limitações: `docs/statistics-methodology.md`.
+   ```bash
+   cp .env.example .env
+   ```
+
+2. Suba o banco, a API e o site. As migrations são aplicadas quando a API inicia.
+
+   ```bash
+   docker compose up -d --build
+   ```
+
+3. Importe os concursos da Caixa. O comando só busca os que faltam, então serve também para atualizar.
+
+   ```bash
+   docker compose exec backend python -m app.cli sync
+   ```
+
+4. Abra http://localhost:3000.
+
+| Serviço | Endereço |
+|---|---|
+| Site | http://localhost:3000 |
+| API (documentação interativa) | http://localhost:8000/docs |
+| PostgreSQL | `localhost:5432` |
+
+Se a porta 5432 estiver ocupada, mude `POSTGRES_PORT` e a porta em `DATABASE_URL`.
+
+**A importação falhou com HTTP 403?** A Caixa pode recusar acessos vindos de servidores de nuvem. Rode a importação em um computador com internet comum.
+
+**Não exponha na internet:** os bolões e as simulações não têm autenticação.
 
 ## Testes
+
+**Backend** (Python 3.11 ou mais recente). Usa SQLite em memória e dados sintéticos.
+
 ```bash
-cd backend && .venv/Scripts/python -m pytest
+cd backend
+python -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt    # Windows: .venv\Scripts\pip
+.venv/bin/python -m pytest                       # Windows: .venv\Scripts\python
 ```
-Os testes usam SQLite em memória e fontes simuladas (dados sintéticos **somente em testes**; nunca no banco real).
+
+**Frontend** (Node 22).
+
+```bash
+cd frontend
+npm ci
+npm test
+```
+
+**Ponta a ponta** (Playwright). Exige a API na porta 8000 com concursos já importados.
+
+```bash
+cd frontend
+npx playwright install chromium
+npm run build
+npm run test:e2e
+```
+
+> [!CAUTION]
+> Os testes de ponta a ponta gravam no banco que a API estiver usando, inclusive o de desenvolvimento. Antes e depois da execução, eles apagam todos os bolões e simulações cujo nome começa com `[e2e]`. Não use esse prefixo nos seus.
 
 ## Estrutura
-`backend/app/{integrations,schemas,models,repositories,services,api,core}` · `database/migrations` (Alembic) · `docs/` ·
-## Frontend (Fase 3)
-Next.js (App Router) em `frontend/`. Os Server Components consultam a API (`API_URL`); o navegador nunca chama o backend e nenhum cálculo estatístico é feito no cliente.
 
-- Docker: `docker compose up -d --build` sobe db, backend (:8000) e frontend (http://localhost:3000).
-- Local: `cd frontend && npm install && npm run build && API_URL=http://localhost:8000 npx next start -p 3100`.
-- Páginas: Panorama (`/`), Histórico (`/historico`), Estatísticas (`/estatisticas?aba=...`). Filtros e abas vivem na URL.
-- Testes: `npm test` (Vitest), `npm run test:e2e` (Playwright; exige build, backend e dados importados), `npm run typecheck`, `npx eslint .`.
+```text
+backend/     API em FastAPI, importação, estatística, gerador, backtesting e testes
+database/    migrations do Alembic
+frontend/    site em Next.js e testes
+docs/        metodologias, decisões técnicas, relatórios e capturas de tela
+```
 
-### Gerador de bolões (Fase 4)
-Página `/gerador`: orçamento, preço da aposta (hipotético: confirme na Caixa), participantes, quantidade de jogos, uma das **cinco estratégias** (aleatória, equilibrada, diversificada, cobertura, híbrida) e seed; gera, mostra o relatório de diversificação e exporta CSV/PDF. É um conjunto informal de apostas, não um Bolão CAIXA oficial. Padrão: R$ 200, 10 participantes, R$ 6 por aposta = 33 jogos (11 de 3p/3i, 11 de 2p/4i, 11 de 4p/2i).
+## Documentação
 
-| Método | Rota | Função |
-|---|---|---|
-| POST | `/api/v1/pools` | cria o bolão (valida orçamento) |
-| GET | `/api/v1/pools` | lista os mais recentes |
-| GET | `/api/v1/pools/strategies` | catálogo das cinco estratégias e seus padrões |
-| GET | `/api/v1/pools/{id}` | detalhes |
-| POST | `/api/v1/pools/{id}/generate` | gera/regera jogos (`seed` opcional) |
-| GET | `/api/v1/pools/{id}/games` | jogos + relatório |
-| GET | `/api/v1/pools/{id}/export?format=csv\|pdf` | exportação |
+Tudo fica em [`docs/`](docs/):
 
-Método, estratégias, métricas e resultados medidos: `docs/optimizer-methodology.md`; benchmark reproduzível: `cd backend && python -m scripts.benchmark_optimizer`. Os testes e2e criam registros com o prefixo `[e2e]` e os apagam sozinhos antes e depois da suíte (`frontend/tests/e2e/cleanup.ts`).
-
-### Simulador (Fase 5)
-Página `/simulador`: backtesting cronológico das cinco estratégias (e de dois controles que usam o histórico) contra carteiras aleatórias, nos mesmos concursos. Roda em segundo plano, uma simulação por vez (cerca de 1 minuto com os padrões). **Descreve o passado; não prevê sorteios.** Método e limites: `docs/backtesting-methodology.md`; relatório: `docs/phase5-report.md`.
-
-Quem já tem o banco das fases anteriores precisa aplicar a migration `0002` (só acrescenta colunas em `backtest_runs`): `backend/.venv/Scripts/alembic upgrade head` na raiz. O `docker compose up --build` já faz isso.
-
-| Método | Rota | Função |
-|---|---|---|
-| GET | `/api/v1/backtests/strategies` | estratégias e controles |
-| POST | `/api/v1/backtests` | inicia uma simulação (202; 409 se já houver outra) |
-| GET | `/api/v1/backtests` | lista as mais recentes |
-| GET | `/api/v1/backtests/{id}` | andamento e relatório |
-| GET | `/api/v1/backtests/{id}/export?format=csv\|pdf` | dados por seed ou relatório |
-| DELETE | `/api/v1/backtests/{id}` | apaga (ou cancela) |
-| DELETE | `/api/v1/pools/{id}` | apaga um bolão |
+- **Metodologia:** [estatística](docs/statistics-methodology.md), [gerador](docs/optimizer-methodology.md) e [backtesting](docs/backtesting-methodology.md)
+- **Decisões técnicas:** [decisions.md](docs/decisions.md)
+- **Relatórios:** [fase 1, dados](docs/phase1-report.md), [fase 2, estatística](docs/phase2-report.md), [fase 3, telas](docs/phase3-report.md), [fase 4, gerador](docs/phase4-report.md) e [fase 5, backtesting](docs/phase5-report.md)
